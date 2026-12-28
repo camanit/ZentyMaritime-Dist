@@ -11,7 +11,7 @@ Dirancang agar berjalan *air-gapped* maupun terhubung secara lokal dengan **Zent
 
 ## Unduh & Jalankan (Windows x64)
 
-1. Unduh **`ZentyMaritime-v0.1.0-alpha.1-windows-x64.zip`** dari folder [`releases/`](releases/) atau halaman **GitHub Releases**.
+1. Unduh **`ZentyMaritime-v0.1.0-alpha.4-windows-x64.zip`** dari folder [`releases/`](releases/) atau halaman **GitHub Releases**.
 2. Ekstrak seluruh isi arsip ke folder lokal.
 3. Jalankan **`start-zentymaritime.bat`** atau klik dua kali **`ZentyMaritime.exe`**.
 
@@ -28,6 +28,7 @@ type .\SHA256SUMS.txt
 - **6 Skenario Verifikasi Manifest Maritim (`FREE`)**: `ALLOW`, `REJECT_INTEGRITY_OR_SIG`, `REJECT_DEPRECATED_POLICY`, `REJECT_KEY_STATE`, `REJECT_ANTI_ROLLBACK` (voyage `seq_no`), dan `QUARANTINE` (`ML-DSA-44`).
 - **Ocean Datalink & Burst Loss Lab (`FREE`)**: Simulasi fragmentasi MTU & model Gilbert-Elliott pada `INMARSAT_FLEET_L`, `VSAT_KU_OCEAN`, dan `PORT_DOCK_SYNC` (perbandingan *Full PQC* vs *ML-KEM Session + HMAC*).
 - **Dock-to-Sea 30-Day Offline Voyage Bundle (`FREE`)**: Ekspor dan verifikasi *stateless* arsip bukti deterministik antar pelabuhan.
+- **Subsea Zero-Egress & BYODigest Sandbox (`FREE`)**: Validasi *read-only* `PORT_DOCK_SYNC_READ_ONLY` (`Y_a` Merkle check & kontinuitas *window*) tanpa akses ke `Y_conf` maupun log akustik mentah, ekspor benchmark `v2-rfc17` (CSV/JSONL), serta jalur offload `ZentyRaspy`.
 - **ZentyQuetry Merkle Audit (`FREE`)**: Rantai hash + *Signed Tree Head (STH)* RFC 6962 berikat `policy_epoch`.
 - **Port X.509 CBOM Scanner (`PRO`)**: Pemindaian sertifikat X.509 `.pem/.crt` gerbang pelabuhan & kalkulasi risiko **Mosca (X + Y > Z)**.
 - **Fleet Dual-Control (`ENTERPRISE SOVEREIGN`)**: Simulasi persetujuan ganda 2-of-2 (`FLEET_OPS` + `CHIEF_ENGINEER`).
@@ -37,4 +38,4 @@ type .\SHA256SUMS.txt
 ## Dokumen Terkait
 - [Kebijakan Privasi (Zero Telemetry & Local-First)](PRIVACY.md)
 - [Syarat & Ketentuan (Batas Regulasi & Lisensi)](TERMS.md)
-- [Catatan Rilis `v0.1.0-alpha.1`](RELEASE_NOTES.md)
+- [Catatan Rilis `v0.1.0-alpha.4`](RELEASE_NOTES.md)
