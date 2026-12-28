@@ -1,17 +1,16 @@
-# Release Notes — ZentyMaritime v0.1.0-alpha.4
+# Release Notes — ZentyMaritime v0.1.0-alpha.5
 
 **Tanggal Rilis:** 28 Desember 2026  
-**Tag:** `v0.1.0-alpha.4`
+**Tag:** `v0.1.0-alpha.5`
 
-### Pembaruan di `v0.1.0-alpha.4` (Subsea Zero-Egress, BYODigest Sandbox & `ZentyGlobal v2-rfc17`)
-- **Profil `SUBSEA_ZERO_EGRESS` & `PORT_DOCK_SYNC_READ_ONLY`:**
-  - Penambahan profil kanal bawah laut pasif (`SUBSEA_ZERO_EGRESS`) di `policy/maritime_policy.json` dan `maritime_probe.py`, lengkap dengan estimator energi *hybrid key wrapping* **AES-256 + ML-KEM-768** (`DESIGN_TARGET`).
-  - Pemisahan eksplisit **`Y_conf`** (*local key-sealed envelope*) vs. **`Y_a`** (*compact verification digest* + rantai kontinuitas `window_seq` & `prev_window_digest_sha256`), serta penegakan batas *Zero-Internal-Leakage* (`REJECT_BOUNDARY_LEAK`).
-- **Tab UI & API Baru — Subsea Dock-Sync & BYODigest Sandbox (`:9557`):**
-  - `GET /api/subsea/sample-digest`, `POST /api/subsea/verify-digest`, dan `GET /api/subsea/nda-boundary` untuk validasi offline *read-only digest* pihak ketiga dan tinjauan batas *mutual NDA*.
-- **Integrasi `ZentyGlobal v2-rfc17` & Ekspor Benchmark Reprodusibel:**
-  - Penambahan `GET /api/benchmarks/export?fmt=csv|jsonl` (`LAB_BENCHMARK` CSV/JSONL), kontrak `maritime_subsea` di `ZentyGlobal`, dan redaksi otomatis metadata subsea/geospasial pada sinkronisasi opt-in `gplay.ctar.tech`.
-- **Jalur Offload `ZentyRaspy` Hardware Plug (`:9547`):**
-  - Penambahan `POST /api/raspy/offload-benchmark` dan `POST /api/raspy/offload-verify` untuk offload verifikasi ECDIS S-100 dan benchmark ke `ZentyRaspy` apabila terhubung.
-- **Batas Keselamatan (`LAB_SIMULATION_ONLY`):**
-  - Tetap merupakan simulasi laboratorium lokal; angka pra-produksi ditandai `DESIGN_TARGET` dan bukan sertifikasi IMO MSC-FAL.1/Circ.3 maupun IACS UR E26/E27.
+### Pembaruan di `v0.1.0-alpha.5` (FIPS 204 ML-DSA-65 + RFC 8785 JCS Verification & Outer-Envelope Clarity)
+- **Verifikasi Kriptografi Nyata FIPS 204 `ML-DSA-65` over RFC 8785 (JCS):**
+  - Dukungan bawaan verifikasi tanda tangan **FIPS 204 `ML-DSA-65`** (*1952-byte raw public key* / *3309-byte signature*, empty context) atas kanonisasi JSON **RFC 8785 (JCS)** di `maritime_service/subsea_digest.py` dan `/api/subsea/verify-digest` (memakai `liboqs` bila tersedia atau *pure-Python* `dilithium-py`).
+  - Penambahan kolom opsional **ML-DSA-65 Public Key Base64** di tab **Subsea Dock-Sync** (`frontend/index.html`) untuk verifikasi kriptografi *outer-envelope* secara luring.
+- **Kejelasan Field Audit & Normalisasi Multi-Versi:**
+  - Output verifikasi kini menampilkan eksplisit **`merkle_hash_alg`** (algoritma root Merkle jendela, mis. `SHA3-256`) vs. **`envelope_canonical_sha256`** (hash SHA-256 kanonik atas *outer-envelope JSON*), serta mempertahankan **`source_unit_id`** di samping `window_id` sintetis (tetap menjaga `digest_alg` & `digest_sha256` demi kompatibilitas).
+- **Sinkronisasi Lintas Ekosistem `ZentyGlobal` & `ZentyQuetry v2.5.0-rfc.2`:**
+  - Terintegrasi penuh dengan `ZentyGlobal` (`v2-rfc17` + *Dual-Horizon* `Y_conf` vs. `Y_a` + `maritime_subsea`).
+
+### Termasuk Dari `v0.1.0-alpha.4`
+- Profil `SUBSEA_ZERO_EGRESS` & `PORT_DOCK_SYNC_READ_ONLY`, estimator energi *AES-256 + ML-KEM-768* (`DESIGN_TARGET`), ekspor CSV/JSONL `v2-rfc17`, jalur offload `ZentyRaspy` (`:9547`), serta batas keselamatan **`LAB_SIMULATION_ONLY`** (bukan sertifikasi IMO MSC-FAL.1/Circ.3 maupun IACS UR E26/E27).

@@ -1,2 +1,2 @@
-﻿43e3e4ac011e9564153c4effd77c728f82cc828c85d309d017435f179668a79f  ZentyMaritime.exe
-a155337daaf4df269c796460de09aba2bcd3575f78aecc6a63124ab5ae44b03b  releases/ZentyMaritime-v0.1.0-alpha.4-windows-x64.zip
+﻿ef1600641e461bd6e6c8c79a3ccb829d7c6f0e8646c4dca8a7bc3d1049b21399  ZentyMaritime.exe
+31a65dd81a027d4ff2e2524b880910a7828cd8b645462862d41717097c9ff6fa  releases/ZentyMaritime-v0.1.0-alpha.5-windows-x64.zip
